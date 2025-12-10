@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- Add favicon (logo in the browser tab) -->
+   <link rel="icon" href="shine-website-logo0.png" type="image/png">
+ 
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="./style 1.1.css">
+  <link rel="stylesheet" href="./FinalResult style.css">
+  
+  <title>Final Result Page</title>
+</head>
+<body>
+   <!-- Main Container -->
+  <div class="final-result">
+
+    <!-- Header: Navigation Bar -->
+    <div class="frame-1">
+    <!-- Placeholder Image -->
+      <!-- Result Picture (Processed Image or Placeholder Image) -->
+      <img 
+        class="image" 
+        id="placeholder-image" 
+        src="image0.svg" 
+        alt="Processed Result Image" 
+      />
+    </div>
+
+     <!-- Star Image for Decoration -->
+    <img class="star-img" src="star-img0.svg" />
+
+    <!-- Provide Feedback Button -->
+    <div class="button-2">
+      <a href="feedback.html" class="send-button-link">
+        <div class="provide-feedback">Provide Feedback</div>
+      </a>
+    </div>
+    
+    <!-- Try Again Button -->
+    <div class="button-1">
+      <a href="Fmodel/UploadPage-1.html" class="send-button-link">
+        <div class="try-again">Try Again</div>
+      </a>
+    </div>
+
+    <!-- Decorative Elements -->
+    <img class="star-img2" src="star-img1.svg" />
+    <div class="final-result2">Final Result</div>
+
+    <!-- Display Processed Image -->
+    <div class="processed-image-container">
+      <img id="processed-image" src="" alt="Processed Image" />
+    </div>
+
+    <!-- Header: Navigation Bar -->
+    <div class="nav-bar-top">
+      <img class="shine-website-logo" src="shine-website-logo0.png" alt="Shine Logo" />
+      <div class="group-31">
+        <div class="home">Home</div>
+      </div>
+      <img class="house-line" src="house-line0.svg" alt="Home Icon" />
+      <a href="homePage.html" class="house-line"></a>
+      <div class="shine-text">Shine</div>
+    </div>
+
+    <!-- Footer section -->
+    <div class="footer">
+
+      <!-- Terms, privacy, and copyright information -->
+      <div class="terms-condition">Terms &amp; Condition</div>
+      <div class="privacy-policy">Privacy &amp; policy</div>
+      <div class="copyright">Copyright ©️ 2024 Shine </div>
+      <img class="line-stroke" src="line-stroke0.svg" />
+
+      <!-- Quick links in the footer -->
+      <div class="about">About</div>
+      <div class="services">Services</div>
+      <div class="contact">Contact</div>
+      <div class="quick-links">Quick Links</div>
+
+      <!-- Contact information and social media links -->
+      <div class="facebook-email">shineWebsite@gmail.com</div>
+      <div class="facebook">Facebook</div>
+      <div class="email">shineWebsite@gmail.com</div>
+      <div class="email2">Email</div>
+      <div class="twitter-email">shineWebsite@gmail.com</div>
+      <div class="twitter">Twitter</div>
+      <div class="instagram-email">shineWebsite@gmail.com</div>
+      <div class="instagram">Instagram</div>
+      <div class="socials">Socials</div>
+
+      <!-- Social media icons -->
+      <img class="socmed-instagram" src="socmed-instagram0.svg" />
+      <img class="socmed-twitter" src="socmed-twitter0.svg" />
+      <img class="socmed-facebook" src="socmed-facebook0.svg" />
+
+      <!-- Footer logo and text -->
+      <img class="footer-text" src="footer-text0.svg" />
+      <img class="footer-logo" src="footer-logo0.png" />
+    </div>
+  </div>
+
+  <!-- JavaScript to Fetch Processed Image -->
+  <script>
+
+    // Fetch the processed image from the Flask server
+    fetch('http://127.0.0.1:5000/get_processed_image')  // Modify this if needed based on the actual route
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Failed to fetch image, status code: ' + response.status);
+        }
+        return response.blob();  // Receive the image as a blob
+      })
+      .then(blob => {
+        const imageElement = document.getElementById('processed-image');
+        const imagef = URL.createObjectURL(blob);  // Create an object URL for the blob
+        const randomParam = Date.now();  // Use timestamp for randomness
+        imageElement.src = imagef + '?' + randomParam;  // Set the image source to the blob URL with random param
+        imageElement.style.display = 'block';  // Display the image
+
+         // Update the placeholder image to show the processed image
+        const placeholderImage = document.getElementById('placeholder-image');
+        placeholderImage.src = imagef;
+      })
+      .catch(error => {
+        console.error('Error fetching image:', error);
+      });
+
+
+  </script>
+
+</body>
+</html>
